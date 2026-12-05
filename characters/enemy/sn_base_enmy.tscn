@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cqffxtmh4t4o3"]
+
+[ext_resource type="Script" uid="uid://cid0xqw1tkns2" path="res://characters/enemy/s_base_enmy.gd" id="1_i1enu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4xy34"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4xy34"]
+
+[node name="SnBaseEnmy" type="CharacterBody3D" unique_id=1722577026 groups=["Enemy"]]
+script = ExtResource("1_i1enu")
+score = 5
+navigation_agent = null
+sprite_2d = null
+
+[node name="CollisionShape2D" type="CollisionShape3D" parent="." unique_id=2068626154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_4xy34")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape2D" unique_id=1800083820]
+mesh = SubResource("CapsuleMesh_4xy34")
+
+[node name="NavigationAgent2D" type="NavigationAgent3D" parent="." unique_id=459152906]
+avoidance_enabled = true

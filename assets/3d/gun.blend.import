@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c7q3l8polokel"
-path="res://.godot/imported/gun.blend-da62c15348c4fb92185f815c6f218b7b.scn"
+path="res://.godot/imported/gun.blend-48a66146477baa220d5cd201af92e12c.scn"
 
 [deps]
 
-source_file="res://gun.blend"
-dest_files=["res://.godot/imported/gun.blend-da62c15348c4fb92185f815c6f218b7b.scn"]
+source_file="res://assets/3d/gun.blend"
+dest_files=["res://.godot/imported/gun.blend-48a66146477baa220d5cd201af92e12c.scn"]
 
 [params]
 

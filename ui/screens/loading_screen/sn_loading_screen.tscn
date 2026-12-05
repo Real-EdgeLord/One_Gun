@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cgcx532nhhtg8"]
+
+[ext_resource type="Script" uid="uid://c7hcx718rlrwm" path="res://ui/screens/loading_screen/s_loading_screen.gd" id="1_54iyc"]
+[ext_resource type="Theme" uid="uid://b1f47hatyojlj" path="res://ui/theme/new_theme.tres" id="3_e8b5f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7pkv"]
+bg_color = Color(0.09620472, 0.09620475, 0.09620469, 1)
+
+[node name="SnLoadingScreen" type="Control" unique_id=1024458960]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_54iyc")
+
+[node name="Panel" type="Panel" parent="." unique_id=2074921815]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h7pkv")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2001225026]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -26.5
+offset_bottom = 26.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=284613481]
+layout_mode = 2
+theme = ExtResource("3_e8b5f")
+theme_override_font_sizes/font_size = 38
+text = "LOADING..."
+horizontal_alignment = 1
+vertical_alignment = 1

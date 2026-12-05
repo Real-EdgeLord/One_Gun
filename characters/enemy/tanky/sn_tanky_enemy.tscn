@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dbbb88u7pjtbb"]
+
+[ext_resource type="Script" uid="uid://cid0xqw1tkns2" path="res://characters/enemy/s_base_enmy.gd" id="1_8c5v8"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4xy34"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4xy34"]
+
+[node name="SnTankyEnemy" type="CharacterBody3D" unique_id=1248256185]
+script = ExtResource("1_8c5v8")
+movement_speed = 20.0
+health = 50.0
+damge = 20.0
+navigation_agent = null
+sprite_2d = null
+metadata/_custom_type_script = "uid://cid0xqw1tkns2"
+
+[node name="CollisionShape2D" type="CollisionShape3D" parent="." unique_id=36056648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_4xy34")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape2D" unique_id=212413192]
+mesh = SubResource("CapsuleMesh_4xy34")
+
+[node name="NavigationAgent2D" type="NavigationAgent3D" parent="." unique_id=602457321]
+avoidance_enabled = true
