@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bcnen4eb2emmm"]
+
+[ext_resource type="PackedScene" uid="uid://c7q3l8polokel" path="res://gun.blend" id="1_gebvf"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4xy34"]
+
+[node name="Node3D" type="Node3D" unique_id=1182297484]
+
+[node name="gun" parent="." unique_id=774654531 instance=ExtResource("1_gebvf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.046193838, 0.9999999, 0.9798801)
+
+[node name="Skeleton3D" parent="gun/gun_rig" parent_id_path=PackedInt32Array(774654531, 902665215) index="0" unique_id=1835714376]
+bones/0/position = Vector3(-1.7495872e-17, -0.04348184, 0.010387354)
+bones/1/position = Vector3(0.030332621, -0.054812707, 1.3258811e-09)
+bones/2/position = Vector3(-0.08761456, 0.15112236, -3.829761e-09)
+bones/3/position = Vector3(0.016438834, 0.16381724, 7.185643e-10)
+
+[node name="gun2" parent="." unique_id=1429050898 instance=ExtResource("1_gebvf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7715649, 0.9999999, 0.9798801)
+
+[node name="Skeleton3D" parent="gun2/gun_rig" parent_id_path=PackedInt32Array(1429050898, 902665215) index="0" unique_id=1835714376]
+bones/0/position = Vector3(-1.7495872e-17, -0.04348184, 0.010387354)
+bones/1/position = Vector3(0.030332621, -0.054812707, 1.3258811e-09)
+bones/2/position = Vector3(0.04486969, 0.15112236, 1.9613093e-09)
+bones/3/position = Vector3(0.016438834, 0.16381724, 7.185643e-10)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=662025412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_4xy34")
+
+[editable path="gun"]
+[editable path="gun2"]
