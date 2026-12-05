@@ -54,11 +54,11 @@ func check_collsion() -> void :
 		var collsion : KinematicCollision2D = get_slide_collision(i)
 		var colider : Node = collsion.get_collider()
 		var colider_parent : Node = colider.owner
-		#if colider_parent is Player : 
-			#print("collided with palyer")
-		if colider_parent is Chair :
-			var chair : Chair = colider_parent
-			damage_chair(chair)
+		if colider_parent is Player : 
+			print("collided with palyer")
+		if colider_parent is Character :
+			var character : Character = colider_parent
+			damage_character(character)
 		if colider_parent is Attack :
 			var attack : Attack = colider_parent
 			take_damage(attack.damage)
@@ -76,14 +76,14 @@ func take_damage(_damage : float) -> void:
 	else :
 		damage_animation.emit()
 
-func damage_chair(chair : Chair) -> void :
+func damage_character(character : Character) -> void :
 	if not is_dead :
 		is_dead = true
-		chair.take_damage(damage)
+		character.take_damage(damage)
 		destroy_animation.emit()
 		#await destroy_animation_complete
 		destroy()
-		pass
+
 
 
 func destroy() -> void :

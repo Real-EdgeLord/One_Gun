@@ -3,7 +3,7 @@ class_name PlayerCharacter
 
 @export_group("Movement")
 @export var move_speed: float = 115.0
-@export var chair_damage: float = 2
+@export var damage: float = 2
 @export var boost_peak : int = 300
 @export var boost_timer_seconds : float = 10
 @export var can_shoot_while_boost : bool = false
@@ -88,9 +88,9 @@ func check_collsion() -> void :
 		var collsion : KinematicCollision2D = get_slide_collision(i)
 		var colider : Node = collsion.get_collider()
 		var colider_parent : Node = colider.owner
-		if colider_parent is Chair :
-			var chair : Chair = colider_parent
-			damage_chair(chair)
+		if colider_parent is Character :
+			var character : Character = colider_parent
+			damage_character(character)
 		if colider is BaseEnemy :
 			var _enemy : BaseEnemy = colider
 			collide_with_enemy(_enemy)
@@ -132,8 +132,8 @@ func lock_boost() -> void:
 
 
 
-func damage_chair(chair : Chair) -> void :
-	chair.take_damage(chair_damage)
+func damage_character(character : Character) -> void :
+	character.take_damage(damage)
 
 
 func _update_animation(input_dir: Vector2) -> void:
@@ -154,9 +154,9 @@ func _update_animation(input_dir: Vector2) -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	var colider : Node = body
 	var colider_parent : Node = colider.owner
-	if colider_parent is Chair :
-		var chair : Chair = colider_parent
-		damage_chair(chair)
+	if colider_parent is Character :
+		var character : Character = colider_parent
+		damage_character(character)
 	if colider is BaseEnemy :
 		var _enemy : BaseEnemy = colider
 		collide_with_enemy(_enemy)

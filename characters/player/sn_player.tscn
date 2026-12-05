@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dq1j035551al4" path="res://characters/player/s_player_controller.gd" id="1_gaqhi"]
 [ext_resource type="Script" uid="uid://dcaruvomgd60q" path="res://characters/player/s_player.gd" id="1_syaqv"]
 [ext_resource type="PackedScene" uid="uid://ecuop8ej6wlk" path="res://characters/player/sn_hud.tscn" id="3_vikvi"]
-[ext_resource type="Script" uid="uid://cfdmiafx8tp83" path="res://characters/player/s_character_body_2d.gd" id="4_arfl0"]
+[ext_resource type="Script" uid="uid://cfdmiafx8tp83" path="res://characters/player/s_character_body_3d.gd" id="4_arfl0"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h7pkv"]
 radius = 14.0

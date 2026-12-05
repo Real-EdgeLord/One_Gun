@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d3ll4opetxkh7"]
+
+[ext_resource type="Script" uid="uid://ivmlvwxfis4b" path="res://levels/game_play/s_level.gd" id="1_3gke0"]
+
+[node name="SnLevel1" type="Node3D" unique_id=249629147]
+script = ExtResource("1_3gke0")

@@ -19,6 +19,8 @@ var enemys : Array[PackedScene] = [
 	load("uid://cqffxtmh4t4o3")
 ]
 
+
+
 var spawn_timer : Timer
 
 func start_game() -> void :

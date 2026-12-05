@@ -9,8 +9,6 @@
 [node name="SnBaseEnmy" type="CharacterBody3D" unique_id=1722577026 groups=["Enemy"]]
 script = ExtResource("1_i1enu")
 score = 5
-navigation_agent = null
-sprite_2d = null
 
 [node name="CollisionShape2D" type="CollisionShape3D" parent="." unique_id=2068626154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

@@ -10,10 +10,7 @@
 script = ExtResource("1_1m8k2")
 movement_speed = 80.0
 health = 5.0
-damge = 2.0
 score = 30
-navigation_agent = null
-sprite_2d = null
 metadata/_custom_type_script = "uid://cid0xqw1tkns2"
 
 [node name="CollisionShape2D" type="CollisionShape3D" parent="." unique_id=1667202806]

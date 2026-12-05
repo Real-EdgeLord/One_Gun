@@ -4,10 +4,6 @@ class_name MainMenu extends Control
 signal init_completed
 
 
-
-
-
-
 func _ready() -> void:
 	init_completed.emit()
 
@@ -15,7 +11,7 @@ func _ready() -> void:
 func _on_bt_start_game_pressed() -> void:
 	GameManager.change_state(GameManager.GameState.LOADING)
 	SceneManager.show_loading_screen()
-	var level_one_scene : PackedScene = await SceneManager.change_scene("uid://b8jo106lk6luu")
+	var level_one_scene : PackedScene = await SceneManager.change_scene("uid://d3ll4opetxkh7")
 	var level_one: Node = level_one_scene.instantiate()
 	GameManager.current_level = level_one
 	GameManager.level_parent.add_child(level_one)
