@@ -2,5 +2,41 @@
 
 [ext_resource type="Script" uid="uid://ivmlvwxfis4b" path="res://levels/game_play/s_level.gd" id="1_3gke0"]
 
-[node name="SnLevel1" type="Node3D" unique_id=249629147]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_3gke0"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_7tp4d"]
+sky_material = SubResource("ProceduralSkyMaterial_3gke0")
+
+[sub_resource type="Environment" id="Environment_bxps8"]
+background_mode = 2
+sky = SubResource("Sky_7tp4d")
+glow_enabled = true
+
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_803el"]
+
+[node name="SnLevel1" type="Node3D" unique_id=249629147 node_paths=PackedStringArray("enemy_spawn_posstions", "player_spawner")]
 script = ExtResource("1_3gke0")
+enemy_spawn_posstions = NodePath("enemy_spawn")
+player_spawner = NodePath("player_spawn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1866356989]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1929375595]
+environment = SubResource("Environment_bxps8")
+
+[node name="player_spawn" type="Node3D" parent="." unique_id=410764434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18833393, 1.251956)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=733490495]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=382752043]
+shape = SubResource("SeparationRayShape3D_803el")
+
+[node name="enemy_spawn" type="Node3D" parent="." unique_id=284401875]
+
+[node name="spawn_point_one" type="Marker3D" parent="enemy_spawn" unique_id=564561274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.026538, 0, 0)

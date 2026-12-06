@@ -4,11 +4,12 @@
 [ext_resource type="Script" uid="uid://c5hpxhivsi0pd" path="res://levels/general/s_level_parent.gd" id="2_j6adp"]
 [ext_resource type="Script" uid="uid://cqd05k8d0tqvq" path="res://levels/general/s_ui_parent.gd" id="3_j6adp"]
 
-[node name="SnRoot" type="Node" unique_id=263513069 node_paths=PackedStringArray("ui_parent")]
+[node name="SnRoot" type="Node" unique_id=263513069 node_paths=PackedStringArray("level_parent", "ui_parent")]
 script = ExtResource("1_fr445")
+level_parent = NodePath("LevelParent")
 ui_parent = NodePath("UiParent")
 
-[node name="LevelParent" type="Node3D" parent="." unique_id=1134453254]
+[node name="LevelParent" type="Node3D" parent="." unique_id=999981959]
 script = ExtResource("2_j6adp")
 
 [node name="UiParent" type="Control" parent="." unique_id=278554820]

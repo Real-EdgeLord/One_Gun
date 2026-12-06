@@ -1,13 +1,13 @@
-extends Node2D
+extends Node3D
 class_name Level
 
-@export var spawn_posstions: Node2D
+@export var enemy_spawn_posstions: Node3D
 
 @export var spawn_time_min : float = 0.5
 @export var spawn_time_max : float = 1
 
 @export var spawn_rate : int = 2
-@export var player_spawner: Node2D
+@export var player_spawner: Node3D
 
 var should_spawn : bool = false
 
@@ -52,6 +52,6 @@ func spawn_enemy() -> void :
 	var enemy_scene : PackedScene = enemys.get(randi_range(0,2))
 	var enemey : BaseEnemy = enemy_scene.instantiate()
 	GameManager.level_parent.add_child(enemey)
-	var spawn_location_count : int = spawn_posstions.get_child_count()
-	var spawn_point : Node2D = spawn_posstions.get_child(randi_range(0,spawn_location_count -1 ))
+	var spawn_location_count : int = enemy_spawn_posstions.get_child_count()
+	var spawn_point : Node3D = enemy_spawn_posstions.get_child(randi_range(0,spawn_location_count -1 ))
 	enemey.position = spawn_point.position

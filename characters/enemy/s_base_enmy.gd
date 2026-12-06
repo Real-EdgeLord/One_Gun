@@ -1,10 +1,10 @@
-extends CharacterBody2D
+extends CharacterBody3D
 class_name BaseEnemy
 
 @export var movement_speed: float = 50
-@export var navigation_agent: NavigationAgent2D 
+@export var navigation_agent: NavigationAgent3D 
 var movement_delta: float
-@export var sprite_2d: Sprite2D
+@export var mesh : MeshInstance3D
 
 
 @export var health : float = 10
@@ -19,30 +19,31 @@ signal damage_animation
 
 
 func _ready() -> void:
-	var c1 : Error = navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed)) as Error
-	if c1 != OK :
-		print("error in enmey conncect")
+	pass
+	#var c1 : Error = navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed)) as Error
+	#if c1 != OK :
+		#print("error in enmey conncect")
 
 
-func _on_velocity_computed(safe_velocity: Vector2) -> void:
+func _on_velocity_computed(safe_velocity: Vector3) -> void:
 	global_position = global_position.move_toward(global_position + safe_velocity, movement_delta)
 
-func set_movement_target(movement_target: Vector2) -> void :
+func set_movement_target(movement_target: Vector3) -> void :
 	navigation_agent.set_target_position(movement_target)
 
 func _physics_process(_delta : float) -> void:
-	if GameManager.current_state == GameManager.GameState.PLAYING and GameManager.chair != null :
-		set_movement_target(GameManager.chair.location)
+	if GameManager.current_state == GameManager.GameState.PLAYING :
+		pass
+		#set_movement_target(GameManager.chair.location)
 	# Do not query when the map has never synchronized and is empty.
 	if navigation_agent.is_navigation_finished():
 		return
 
-	var current_agent_position: Vector2 = global_position
-	var next_path_position: Vector2 = navigation_agent.get_next_path_position()
+	var current_agent_position: Vector3 = global_position
+	var next_path_position: Vector3 = navigation_agent.get_next_path_position()
 
 	velocity = current_agent_position.direction_to(next_path_position) * movement_speed
-	if velocity.x < 0 :
-		sprite_2d.flip_h = true
+	
 	var c1 : bool =  move_and_slide() 
 	if c1 == true : 
 		check_collsion()
@@ -51,7 +52,7 @@ func _physics_process(_delta : float) -> void:
 
 func check_collsion() -> void :
 	for i : int in get_slide_collision_count() :
-		var collsion : KinematicCollision2D = get_slide_collision(i)
+		var collsion : KinematicCollision3D = get_slide_collision(i)
 		var colider : Node = collsion.get_collider()
 		var colider_parent : Node = colider.owner
 		if colider_parent is Player : 

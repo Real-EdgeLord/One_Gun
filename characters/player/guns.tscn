@@ -9,7 +9,7 @@
 [node name="gun" parent="." unique_id=774654531 instance=ExtResource("1_gebvf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.046193838, 0.9999999, 0.9798801)
 
-[node name="Skeleton3D" parent="gun/gun_rig" parent_id_path=PackedInt32Array(774654531, 1985717551) index="0" unique_id=211399919]
+[node name="Skeleton3D" parent="gun/gun_rig" parent_id_path=PackedInt32Array(774654531, 2034037946) index="0" unique_id=1811517022]
 bones/0/position = Vector3(-1.7495872e-17, -0.04348184, 0.010387354)
 bones/1/position = Vector3(0.030332621, -0.054812707, 1.3258811e-09)
 bones/2/position = Vector3(-0.1372731, 0.15112236, -6.000405e-09)
@@ -18,7 +18,7 @@ bones/3/position = Vector3(0.016438834, 0.16381724, 7.185643e-10)
 [node name="gun2" parent="." unique_id=1429050898 instance=ExtResource("1_gebvf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7715649, 0.9999999, 0.9798801)
 
-[node name="Skeleton3D" parent="gun2/gun_rig" parent_id_path=PackedInt32Array(1429050898, 1985717551) index="0" unique_id=211399919]
+[node name="Skeleton3D" parent="gun2/gun_rig" parent_id_path=PackedInt32Array(1429050898, 2034037946) index="0" unique_id=1811517022]
 bones/0/position = Vector3(-1.7495872e-17, -0.04348184, 0.010387354)
 bones/1/position = Vector3(0.030332621, -0.054812707, 1.3258811e-09)
 bones/2/position = Vector3(-0.13712357, 0.15112236, -5.993869e-09)

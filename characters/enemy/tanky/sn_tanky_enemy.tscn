@@ -6,9 +6,11 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_4xy34"]
 
-[node name="SnTankyEnemy" type="CharacterBody3D" unique_id=1248256185]
+[node name="SnTankyEnemy" type="CharacterBody3D" unique_id=1248256185 node_paths=PackedStringArray("navigation_agent", "mesh")]
 script = ExtResource("1_8c5v8")
 movement_speed = 20.0
+navigation_agent = NodePath("NavigationAgent2D")
+mesh = NodePath("CollisionShape2D/MeshInstance3D")
 health = 50.0
 metadata/_custom_type_script = "uid://cid0xqw1tkns2"
 

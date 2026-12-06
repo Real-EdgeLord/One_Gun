@@ -1,1 +1,1 @@
-class_name LevelParent extends Node2D
+class_name LevelParent extends Node3D

@@ -8,7 +8,7 @@ class_name Player
 @export var player_controller: PlayerController
 @export var hud : Hud
 
-var init_location : Vector2
+var init_location : Vector3
 var score : int = 0
 
 

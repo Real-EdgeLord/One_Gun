@@ -49,5 +49,6 @@ func _input(_event: InputEvent) -> void:
 		var mouse_motion : InputEventMouseMotion = _event
 		last_mouse_possition = mouse_motion.position
 		if attack :
-			attack_dir = ( mouse_motion.position - player.character.position).normalized()
+			pass
+			#attack_dir = ( mouse_motion.position - player.character.position).normalized()
 		return

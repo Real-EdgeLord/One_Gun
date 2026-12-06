@@ -6,9 +6,11 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_4xy34"]
 
-[node name="SnFastEnemy" type="CharacterBody3D" unique_id=165464366]
+[node name="SnFastEnemy" type="CharacterBody3D" unique_id=165464366 node_paths=PackedStringArray("navigation_agent", "mesh")]
 script = ExtResource("1_1m8k2")
 movement_speed = 80.0
+navigation_agent = NodePath("NavigationAgent2D")
+mesh = NodePath("CollisionShape2D/MeshInstance3D")
 health = 5.0
 score = 30
 metadata/_custom_type_script = "uid://cid0xqw1tkns2"

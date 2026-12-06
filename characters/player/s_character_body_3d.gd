@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends CharacterBody3D
 class_name PlayerCharacter
 
 @export_group("Movement")
@@ -12,10 +12,10 @@ var is_boost_locked : bool = true
 var can_shoot : bool = false
 
 @export_group("Node References")
-@export var sprite: Sprite2D
+@export var character_mesh: MeshInstance3D
 @export var animation_tree: AnimationTree
-@export var audio_stream_player_2d: AudioStreamPlayer2D
-@export var area_2d: Area2D
+@export var audio_stream_player_3d: AudioStreamPlayer3D
+
 
 
 
@@ -34,7 +34,7 @@ var attack_audio : Array[AudioStreamWAV] =[
 ]
 
 var _playback: AnimationNodeStateMachinePlayback
-var _last_direction: Vector2 = Vector2.DOWN
+var _last_direction: Vector3 = Vector3.ZERO
 
 
 var player_controller: PlayerController
@@ -48,14 +48,14 @@ func _ready() -> void:
 	var playback_variant: Variant = animation_tree.get(&"parameters/playback")
 	if playback_variant is AnimationNodeStateMachinePlayback:
 		_playback = playback_variant
-	area_2d.visible = false
+
 
 
 
 
 
 func _physics_process(_delta: float) -> void:
-	var move_dir : Vector2 = player_controller.move_dir
+	var move_dir : Vector3 = Vector3(player_controller.move_dir.x,0,player_controller.move_dir.y)
 	velocity = move_dir * move_speed
 	var _collided: bool = move_and_slide()
 	if _collided == true:
@@ -66,16 +66,11 @@ func _physics_process(_delta: float) -> void:
 			var attack_direction : Vector2 = player_controller.attack_dir
 			if attack_direction.is_zero_approx() :
 				return
-			var angle : float = attack_direction.angle() 
-			area_2d.rotation = angle
-			area_2d.visible = true
-			area_2d.monitoring = true
+
 		else :
-			area_2d.visible = false
-			area_2d.monitoring = false
+			pass
 	else :
-		area_2d.visible = false
-		area_2d.monitoring = false
+		pass
 	
 	_update_animation(move_dir)
 
@@ -85,7 +80,7 @@ func _physics_process(_delta: float) -> void:
 
 func check_collsion() -> void :
 	for i : int in get_slide_collision_count() :
-		var collsion : KinematicCollision2D = get_slide_collision(i)
+		var collsion : KinematicCollision3D = get_slide_collision(i)
 		var colider : Node = collsion.get_collider()
 		var colider_parent : Node = colider.owner
 		if colider_parent is Character :
@@ -99,8 +94,8 @@ func check_collsion() -> void :
 
 func collide_with_enemy(enemy : BaseEnemy) -> void :
 	if enemy != null :
-		audio_stream_player_2d.stream = attack_audio.get(randi_range(0,attack_audio.size()-1))
-		audio_stream_player_2d.play()
+		audio_stream_player_3d.stream = attack_audio.get(randi_range(0,attack_audio.size()-1))
+		audio_stream_player_3d.play()
 		enemy.take_damage(100)
 		add_to_score.emit(enemy.score)
 		if is_boost_locked :
@@ -116,7 +111,6 @@ func unlock_boost() -> void :
 	add_child(timer)
 	timer.start(boost_timer_seconds)
 	move_speed *= 2
-	sprite.self_modulate = Color(0.0, 1.418, 7.417)
 	
 	await timer.timeout
 	
@@ -126,7 +120,6 @@ func unlock_boost() -> void :
 func lock_boost() -> void:
 	can_shoot = false
 	move_speed /= 2
-	sprite.self_modulate = Color(1,1,1,1)
 	is_boost_locked = true
 	current_boost = 0 
 
@@ -136,16 +129,15 @@ func damage_character(character : Character) -> void :
 	character.take_damage(damage)
 
 
-func _update_animation(input_dir: Vector2) -> void:
+func _update_animation(input_dir: Vector3) -> void:
 	if _playback == null or animation_tree == null:
 		return
-	if input_dir == Vector2.ZERO:
+	if input_dir == Vector3.ZERO:
 		animation_tree.set(idle_blend_param, _last_direction)
 		_playback.travel(idle_state)
 		return
 	_last_direction = input_dir
-	if sprite != null and not is_zero_approx(input_dir.x):
-		sprite.flip_h = input_dir.x > 0.0
+
 	animation_tree.set(walk_blend_param, input_dir)
 	_playback.travel(walk_state)
 
