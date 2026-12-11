@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dxq4dgnnvfnhb"
+path="res://.godot/imported/7dfps music Edit 2.mp3-6e56843eb0411098331a1935098792a2.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/7dfps music Edit 2.mp3"
+dest_files=["res://.godot/imported/7dfps music Edit 2.mp3-6e56843eb0411098331a1935098792a2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
